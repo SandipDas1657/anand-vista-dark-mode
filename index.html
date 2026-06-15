@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     
     <style>
         :root {
@@ -172,8 +173,105 @@
             opacity: 1;
             transform: translateY(0);
         }
+        .amenity-content {
+          transition: max-height 0.7s ease, opacity 0.5s ease;
+        }
+        /* TEST */
+
+/* Luxury Swiper Arrows */
+
+.swiper-button-prev,
+.swiper-button-next {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 50% !important;
+
+    background: rgba(18, 18, 18, 0.78) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.35),
+        0 0 18px rgba(212,175,55,.12);
+
+    transition: all .3s ease;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    transform: scale(1.08);
+    border-color: #d4af37 !important;
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.4),
+        0 0 24px rgba(212,175,55,.28);
+}
+
+/* Arrow Icons */
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    color: #d4af37 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.swiper-button-prev::after {
+    content: "‹" !important;
+    font-size: 32px !important;
+}
+
+.swiper-button-next::after {
+    content: "›" !important;
+    font-size: 32px !important;
+}
     </style>
 </head>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    new Swiper(".hallSwiper", {
+        loop: true,
+        autoplay: {
+            delay: 2000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: ".hallSwiper .swiper-button-next",
+            prevEl: ".hallSwiper .swiper-button-prev",
+        },
+    });
+
+    new Swiper(".gymSwiper", {
+        loop: true,
+        autoplay: {
+            delay: 2000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: ".gymSwiper .swiper-button-next",
+            prevEl: ".gymSwiper .swiper-button-prev",
+        },
+    });
+
+    new Swiper(".playSwiper", {
+        loop: true,
+        autoplay: {
+            delay: 2000,
+            disableOnInteraction: false,
+        },
+        navigation: {
+            nextEl: ".playSwiper .swiper-button-next",
+            prevEl: ".playSwiper .swiper-button-prev",
+        },
+    });
+
+});
+</script>
+
 <body class="dark">
     <!-- Splash Screen -->
     <div id="splashScreen" class="fixed inset-0 z-[100] grid place-items-center transition-opacity duration-1000" style="background: var(--gradient-hero);">
@@ -246,7 +344,7 @@
         <!-- Hero Section -->
         <section id="top" class="relative min-h-screen overflow-hidden" style="background: var(--gradient-hero);">
             <div id="heroImg" class="absolute inset-0 will-change-transform">
-                <img src="src/assets/brochure/building.jpg" alt="Anandi Vista G+7 luxury residential tower in Bablatala, Kolkata" class="h-full w-full object-cover object-center opacity-90 dark:opacity-75" width="1920" height="1280">
+                <img src="src/assets/brochure/building.jpeg" alt="Anandi Vista G+7 luxury residential tower in Bablatala, Kolkata" class="h-full w-full object-cover object-center opacity-90 dark:opacity-75" width="1920" height="1280">
                 <div class="absolute inset-0" style="background: linear-gradient(180deg, color-mix(in oklab, var(--background) 50%, transparent) 0%, color-mix(in oklab, var(--background) 20%, transparent) 35%, var(--background) 100%);"></div>
             </div>
 
@@ -568,108 +666,193 @@
 
        
 
-        <!-- Amenities Section -->
-        <section id="amenities" class="relative py-28 sm:py-36">
-            <div class="mx-auto max-w-7xl px-6">
-                <div class="flex items-end justify-between flex-wrap gap-6 mb-16 scroll-reveal">
-                    <div class="max-w-2xl">
-                        <p class="text-xs uppercase tracking-[0.3em] text-[var(--gold)] mb-4">Amenities</p>
-                        <h2 class="font-display text-4xl sm:text-6xl leading-tight">A residence that <span class="gold-text italic">gives back.</span></h2>
-                    </div>
-                    <p class="text-muted-foreground max-w-sm">Thoughtful spaces that extend the comfort of your home into shared luxury.</p>
-                </div>
+  
+<!-- Amenities Section -->
+<section id="amenities" class="relative py-28 sm:py-36">
+    <div class="mx-auto max-w-7xl px-6">
 
-                <div class="grid md:grid-cols-3 gap-6 mb-10">
-                    <article class="scroll-reveal group relative overflow-hidden rounded-3xl glass">
-                        <div class="relative h-[420px] overflow-hidden">
-                            <img src="src/assets/amenity-hall.jpg" alt="AC Community Hall" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" width="1200" height="900">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[oklch(0_0_0/0.85)] via-[oklch(0_0_0/0.2)] to-transparent"></div>
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <div class="glass-strong rounded-2xl p-5">
-                                <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-2">01</p>
-                                <h3 class="font-display text-2xl text-white mb-2">AC Community Hall</h3>
-                                <p class="text-sm text-white/75 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-32 transition-all duration-500">
-                                    An air-conditioned banquet for celebrations, gatherings and curated events.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="scroll-reveal group relative overflow-hidden rounded-3xl glass" style="animation-delay: 100ms;">
-                        <div class="relative h-[420px] overflow-hidden">
-                            <img src="src/assets/amenity-gym.jpg" alt="Fully-Equipped Gym" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" width="1200" height="900">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[oklch(0_0_0/0.85)] via-[oklch(0_0_0/0.2)] to-transparent"></div>
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <div class="glass-strong rounded-2xl p-5">
-                                <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-2">02</p>
-                                <h3 class="font-display text-2xl text-white mb-2">Fully-Equipped Gym</h3>
-                                <p class="text-sm text-white/75 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-32 transition-all duration-500">
-                                    Premium cardio and strength equipment in a moody, mirror-clad sanctuary.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="scroll-reveal group relative overflow-hidden rounded-3xl glass" style="animation-delay: 200ms;">
-                        <div class="relative h-[420px] overflow-hidden">
-                            <img src="src/assets/amenity-play.jpg" alt="Children's Play Area" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" width="1200" height="900">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[oklch(0_0_0/0.85)] via-[oklch(0_0_0/0.2)] to-transparent"></div>
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                            <div class="glass-strong rounded-2xl p-5">
-                                <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-2">03</p>
-                                <h3 class="font-display text-2xl text-white mb-2">Children's Play Area</h3>
-                                <p class="text-sm text-white/75 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-32 transition-all duration-500">
-                                    A safe, joyful courtyard designed for little adventurers and quiet afternoons.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 scroll-reveal">
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Rooftop Garden
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        24/7 Security
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Power Backup
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Water Treatment Plant
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Fire Fighting System
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">   
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Visitor Lounge
-    </div>
-
-    <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
-        <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
-        Available: Covered Parking
-    </div>
-
-</div> 
+        <!-- HEADER -->
+        <div class="flex items-end justify-between flex-wrap gap-6 mb-16 scroll-reveal">
+            <div class="max-w-2xl">
+                <p class="text-xs uppercase tracking-[0.3em] text-[var(--gold)] mb-4">Amenities</p>
+                <h2 class="font-display text-4xl sm:text-6xl leading-tight">
+                    A residence that <span class="gold-text italic">gives back.</span>
+                </h2>
             </div>
-        </section>
+            <p class="text-muted-foreground max-w-sm">
+                Thoughtful spaces that extend the comfort of your home into shared luxury.
+            </p>
+        </div>
 
+        <!-- GRID -->
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+            <!-- ================= COMMUNITY HALL ================= -->
+            <article class="scroll-reveal glass rounded-3xl overflow-hidden">
+
+                <div class="swiper hallSwiper h-[420px]">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="src/assets/community1.jpeg" class="h-full w-full object-cover">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="src/assets/community2.jpeg" class="h-full w-full object-cover">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="src/assets/community3.jpeg" class="h-full w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-prev luxury-arrow"></div>
+                    <div class="swiper-button-next luxury-arrow"></div>
+                </div>
+
+                <!-- CLICK HEADER -->
+                <button onclick="toggleAmenity(this)"
+                    class="w-full text-left p-5 bg-black/40 backdrop-blur-md">
+                    <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-1">01</p>
+                    <h3 class="font-display text-2xl text-white">AC Community Hall</h3>
+                </button>
+
+                <!-- EXPANDABLE CONTENT -->
+                <div class="amenity-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-black/30">
+                    <div class="p-5 pt-0 text-sm text-white/80">
+                        An air-conditioned banquet for celebrations, gatherings and curated events.
+                    </div>
+                </div>
+
+            </article>
+
+
+            <!-- ================= GYM ================= -->
+            <article class="scroll-reveal glass rounded-3xl overflow-hidden">
+
+                <div class="swiper gymSwiper h-[420px]">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="src/assets/gym1.jpeg" class="h-full w-full object-cover">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="src/assets/gym2.jpeg" class="h-full w-full object-cover">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="src/assets/gym3.jpeg" class="h-full w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-prev luxury-arrow"></div>
+                    <div class="swiper-button-next luxury-arrow"></div>
+                </div>
+
+                <button onclick="toggleAmenity(this)"
+                    class="w-full text-left p-5 bg-black/40 backdrop-blur-md">
+                    <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-1">02</p>
+                    <h3 class="font-display text-2xl text-white">Fully-Equipped Gym</h3>
+                </button>
+
+                <div class="amenity-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-black/30">
+                    <div class="p-5 pt-0 text-sm text-white/80">
+                        Premium cardio and strength equipment in a moody, mirror-clad sanctuary.
+                    </div>
+                </div>
+
+            </article>
+
+
+            <!-- ================= PLAYGROUND ================= -->
+            <article class="scroll-reveal glass rounded-3xl overflow-hidden">
+
+                <div class="swiper playSwiper h-[420px]">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="src/assets/playgroung1.jpeg" class="h-full w-full object-cover">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="src/assets/playground2.jpeg" class="h-full w-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="swiper-button-prev luxury-arrow"></div>
+                    <div class="swiper-button-next luxury-arrow"></div>
+                </div>
+
+                <button onclick="toggleAmenity(this)"
+                    class="w-full text-left p-5 bg-black/40 backdrop-blur-md">
+                    <p class="text-xs uppercase tracking-widest text-[var(--gold)] mb-1">03</p>
+                    <h3 class="font-display text-2xl text-white">Children's Play Area</h3>
+                </button>
+
+                <div class="amenity-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-black/30">
+                    <div class="p-5 pt-0 text-sm text-white/80">
+                        A safe, joyful courtyard designed for little adventurers and quiet afternoons.
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 scroll-reveal">
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Rooftop Garden
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                24/7 Security
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Power Backup
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Water Treatment Plant
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Fire Fighting System
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Visitor Lounge
+            </div>
+
+            <div class="glass rounded-2xl px-5 py-4 text-sm flex items-center gap-3">
+                <span class="h-2 w-2 rounded-full bg-[var(--gold)]"></span>
+                Covered Parking
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ACCORDION SCRIPT -->
+<script>
+function toggleAmenity(btn) {
+    const card = btn.closest("article");
+    const content = card.querySelector(".amenity-content");
+
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px";
+
+    // close all
+    document.querySelectorAll(".amenity-content").forEach(el => {
+        el.style.maxHeight = "0px";
+    });
+
+    // open selected
+    if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+    }
+}
+</script>
         <!-- Location Section -->
         <section id="location" class="relative py-28 sm:py-36">
             <div class="mx-auto max-w-7xl px-6">
@@ -820,14 +1003,21 @@
                         </div>
 
                         <div class="glass rounded-2xl p-5 flex items-center gap-4">
-                            <div class="h-11 w-11 rounded-xl grid place-items-center" style="background: var(--gradient-gold);">
-                                <svg class="h-5 w-5 text-[var(--primary-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
-                                <p class="font-medium">rechiconstruction@yahoo.in</p>
-                            </div>
-                        </div>
+                    <div class="h-11 w-11 rounded-xl grid place-items-center" style="background: var(--gradient-gold);">
+                        <svg class="h-5 w-5 text-[var(--primary-foreground)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+
+                    <div class="min-w-0">
+                    <p class="text-xs uppercase tracking-widest text-muted-foreground">Email</p>
+
+                    <a href="mailto:rechiconstruction@yahoo.in"
+                     class="font-medium text-sm break-all leading-relaxed hover:text-[var(--gold)] transition-colors">
+                     rechiconstruction@yahoo.in
+                    </a>
+                    </div>
+                     </div>
 
                         <div class="glass rounded-2xl p-5 flex items-center gap-4">
                             <div class="h-11 w-11 rounded-xl grid place-items-center" style="background: var(--gradient-gold);">
